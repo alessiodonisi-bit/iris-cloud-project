@@ -1,0 +1,14 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - MODEL_PATH=/app/model.joblib
+    volumes:
+      - model_data:/app/model_store
+
+volumes:
+  model_data:

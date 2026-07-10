@@ -1,0 +1,32 @@
+# Compito 7 — Git, branch e Pull Request
+
+# 1. Inizializza il repo locale (se non gia' fatto)
+git init
+git add .
+git commit -m "Initial commit: Iris API containerizzata"
+
+# 2. Collega il repository remoto su GitHub (crealo prima da github.com/new)
+git branch -M main
+git remote add origin https://github.com/<tuo-utente>/iris-cloud-project.git
+git push -u origin main
+
+# 3. Crea un branch dedicato per una nuova funzionalita'
+#    (es. aggiungere l'healthcheck, estensione D)
+git checkout -b feature/healthcheck
+
+# ... modifica i file (es. aggiungi HEALTHCHECK al Dockerfile) ...
+
+git add .
+git commit -m "Aggiunto healthcheck al servizio api"
+git push -u origin feature/healthcheck
+
+# 4. Apri la Pull Request
+# Vai su GitHub -> il branch "feature/healthcheck" mostrera' un banner
+# "Compare & pull request". Apri la PR verso "main", scrivi una breve
+# descrizione delle modifiche, e falla mergiare (anche da solo, come autore).
+
+# In alternativa da terminale con GitHub CLI:
+gh pr create --base main --head feature/healthcheck \
+  --title "Aggiungi healthcheck" \
+  --body "Aggiunge un controllo di salute al servizio api"
+gh pr merge --merge

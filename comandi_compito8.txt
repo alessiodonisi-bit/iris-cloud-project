@@ -1,0 +1,37 @@
+# Compito 8 — Deploy su Cloud Run (gratuito, scala a zero)
+
+# Prerequisiti: gcloud CLI installato, account Google con billing attivo
+gcloud auth login
+gcloud config set project <TUO_PROJECT_ID>
+gcloud services enable run.googleapis.com
+
+# Deploy direttamente dal codice sorgente (Cloud Run costruisce
+# l'immagine usando il tuo Dockerfile tramite Cloud Build)
+gcloud run deploy iris-api \
+  --source . \
+  --region europe-west1 \
+  --allow-unauthenticated \
+  --port 8000
+
+# Al termine, gcloud stampera' l'URL pubblico del servizio, tipo:
+# https://iris-api-xxxxx-ew.a.run.app
+
+# Prova l'endpoint online
+curl -X POST https://iris-api-xxxxx-ew.a.run.app/predict \
+  -H "Content-Type: application/json" \
+  -d '{"features": [5.1, 3.5, 1.4, 0.2]}'
+
+# --------------------------------------------------------------
+# ALTERNATIVE SENZA CARTA DI CREDITO
+# --------------------------------------------------------------
+
+# Opzione A — Hugging Face Spaces (Docker)
+# 1. Crea uno Space su huggingface.co/new-space, SDK = "Docker"
+# 2. Push del repo (Dockerfile incluso) sul repo Git dello Space:
+git remote add space https://huggingface.co/spaces/<tuo-utente>/iris-api
+git push space main
+
+# Opzione B — Render
+# 1. Collega il repo GitHub su render.com -> "New Web Service"
+# 2. Seleziona "Docker" come environment, Render legge il Dockerfile
+#    e fa il deploy automaticamente ad ogni push su main.

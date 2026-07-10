@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.git/
+.gitignore
+.env
+*.log
+.pytest_cache/
+comandi_compito4.txt
+comandi_compito7.txt
+comandi_compito8.txt
